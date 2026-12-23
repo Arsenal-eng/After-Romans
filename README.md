@@ -1,24 +1,33 @@
 # After-Romans
 
-Alternative-history map project based on the LOT4 Europe & Mediterranean map.
+Интерактивная альтернативно-историческая карта Европы и Средиземноморья на основе географии LOT4.
 
-## Initial political setup
+## Сценарий
 
-- Scenario date: 1 January 450 CE
-- Every LOT4 region is assigned to one placeholder state: `ROM`
-- Placeholder name: **Unified State**
-- Placeholder color: **#FFFFFF**
-- All original region geometry and city locations are preserved
-- Original countries are replaced by the single placeholder state
+- Дата начала: **8 января 450 года**.
+- Западная и Восточная Римские имперские структуры в сценарии распались.
+- **Паннонское королевство** уже размечено в политической конфигурации.
+- Остальные области отображаются как **Неразмеченные земли**.
+- Новые государства и их границы добавляются по решениям игрока.
 
-## Prepare the map
+## Запуск карты
 
-The original LOT4 ZIP is a source asset and is not embedded in this repository yet. Put the archive in the project folder, then run:
+Откройте GitHub Pages проекта. Если географические JSON-файлы ещё не размещены в репозитории, нажмите на карте **«Загрузить ZIP карты»** и выберите исходный архив LOT4 Europe & Mediterranean.
+
+Браузер прочитает из архива `region_simple.json` и `city.json`, после чего отрисует все регионы и города, применив политические границы из `map_config.json`. Архив обрабатывается локально в браузере и не отправляется на сервер.
+
+Для автоматической загрузки без выбора файла в репозитории должны находиться:
+- `data/region_simple.json`
+- `data/city.json`
+
+## Исходные данные
+
+Исходный архив содержит 695 регионов и 811 городов. Геометрия регионов сохраняется; политическая принадлежность задаётся отдельно через массивы `regionIds` в `map_config.json`.
+
+## Подготовка данных локально
+
+Скрипт `prepare_map.py` проверяет структуру исходного архива и формирует стартовый набор данных. Пример:
 
 ```bash
 python prepare_map.py LOT4-Europe-Mediterranean.zip
 ```
-
-This creates `After-Romans-450-blank.zip`, ready to import into the map editor.
-
-The converter deliberately changes only political ownership and country metadata. It does not redraw geography or invent historical borders. Future states will be created only from the user's instructions.
