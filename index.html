@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTER-ROMANS — 450 AD</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#17130f;--panel:#20262a;--panel2:#293237;--line:#4c514d;--text:#e8e0d0;--muted:#a9a394;--gold:#c7a86a;--paper:#d7c9a8}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px/1.45 Georgia,serif;overflow:hidden}
+header{height:62px;background:#111b23;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;position:relative;z-index:5}
+.brand{font-weight:bold;font-size:19px;letter-spacing:2px;color:var(--gold)}.sub{font:10px Arial;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.topright{font:12px Arial;color:var(--muted);display:flex;gap:9px;align-items:center;flex-wrap:wrap}.date{color:var(--gold);font-weight:bold}
+.clock-button,.action-button{background:#243541;border:1px solid #536575;color:var(--text);padding:6px 9px;font:11px Arial;cursor:pointer}.clock-button:hover,.action-button:hover{border-color:var(--gold);color:var(--gold)}
+main{height:calc(100% - 62px);display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0;background:radial-gradient(ellipse at 38% 42%,#755033 0%,#4a2e1d 68%,#291b13 100%);padding:12px;gap:12px}
+.desk-stage{position:relative;display:grid;grid-template-rows:112px minmax(0,1fr);gap:10px;min-width:0;min-height:0;padding:12px 12px 32px;background:linear-gradient(135deg,#60412a,#392517 45%,#6a482d);border:1px solid #8a6743;box-shadow:inset 0 1px 0 #c09a6b55,inset 0 -12px 24px #140b07aa,0 8px 24px #0008;overflow:hidden}
+.desk-stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(4deg,transparent 0 17px,#d2a16b22 18px,#160c0722 20px,transparent 22px 41px),repeating-linear-gradient(92deg,transparent 0 120px,#160c0730 121px,transparent 123px 250px)}
+.desk-stage:after{content:"IMPERIUM • MEDITERRANEUM • ANNO DOMINI 450";position:absolute;left:25px;bottom:12px;color:#d4bd91aa;font:10px Georgia;letter-spacing:2px;pointer-events:none}
+.newspaper{position:relative;z-index:2;min-width:0;min-height:0;display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px;padding:8px 10px;background:linear-gradient(115deg,#e8ddc1,#cdbb92);color:#2c2419;border:2px solid #8e744d;box-shadow:0 3px 8px #120a05aa,inset 0 0 0 1px #fff8;overflow:hidden}
+.paper-head{border-right:1px solid #927c59;padding-right:10px;display:flex;flex-direction:column;justify-content:center}.paper-name{font:bold 20px/1 Georgia;text-align:center;letter-spacing:1px;border-top:3px double #433522;border-bottom:3px double #433522;padding:6px 0}.paper-meta{font:9px Arial;text-align:center;color:#66563c;margin-top:5px;letter-spacing:1px}
+.paper-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;min-width:0;overflow:hidden}.story{display:flex;flex-direction:column;justify-content:center;border-right:1px solid #b5a27c;padding-right:9px;min-width:0}.story:last-child{border:0}.story b{font:bold 12px Georgia;margin-bottom:4px}.story span{font:10px/1.3 Georgia;color:#584a34}.story time{font:8px Arial;color:#79684a;margin-top:4px}
+#map{position:relative;z-index:1;min-height:0;height:100%;width:100%;background-color:#d4c8a9;background-image:radial-gradient(#796b5140 .55px,transparent .8px),linear-gradient(115deg,#e1d7bc,#c9bd9e);background-size:5px 5px,100% 100%;border:8px solid #d5c7a5;outline:1px solid #8f7c5c;box-shadow:0 6px 16px #100a06aa,inset 0 0 25px #6b573c55;transform:perspective(1800px) rotateX(3deg) rotateZ(-.35deg) scale(.99);transform-origin:center 48%}
+.map-tools{position:absolute;z-index:700;left:24px;bottom:49px;display:flex;gap:6px;flex-wrap:wrap;background:#17232ded;border:1px solid #536575;padding:7px 9px;box-shadow:0 1px 5px #0005;font:11px Arial}.map-tools label{display:flex;align-items:center;gap:5px;cursor:pointer}.map-tools input{accent-color:var(--gold)}
+.desk-controls{position:absolute;z-index:800;right:24px;top:130px;display:flex;gap:5px;align-items:center;background:#241a13dd;border:1px solid #a68b60;padding:5px}.desk-controls button{background:#46301f;border:1px solid #98774c;color:#ead9b4;padding:5px 8px;cursor:pointer}
+#loading{position:absolute;z-index:500;top:132px;left:24px;max-width:330px;background:#17232dee;padding:10px 14px;border:1px solid var(--line);color:var(--gold);font:12px/1.5 Arial;box-shadow:0 3px 10px #0005}
+aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.section{padding:14px;border-bottom:1px solid var(--line)}.eyebrow{font:10px Arial;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}h1{font-size:21px;font-weight:normal;margin:6px 0 2px}h2{font-size:15px;font-weight:normal;margin:0 0 10px}.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}.stat{background:var(--panel2);padding:8px;border:1px solid #293b47}.stat b{display:block;color:var(--gold);font:16px Arial}.stat small{color:var(--muted);font:10px Arial;text-transform:uppercase}
+.search{width:100%;background:#101a22;color:var(--text);border:1px solid var(--line);padding:9px;margin:0 0 8px;outline:none}
+#country-list{overflow:auto;padding:8px 12px;flex:1;min-height:100px}.country{padding:8px 9px;border:1px solid transparent;border-bottom-color:#293a45;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.country:hover,.country.active{background:#243541;border-color:#536575}.country small{color:var(--muted);font:10px Arial}
+.footer{padding:9px 13px;color:var(--muted);font:10px/1.45 Arial;border-top:1px solid var(--line)}
+.leaflet-container{font-family:Georgia,serif}.leaflet-overlay-pane path{filter:drop-shadow(0 1px 1px #463d2b55)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#17232d;color:var(--text)}.leaflet-tooltip{background:#17232d;color:#eee;border:1px solid #536575;box-shadow:none}.leaflet-tooltip:before{display:none}.leaflet-control-attribution{display:none!important}
+@media(max-width:760px){header{height:54px;padding:0 10px}.brand{font-size:15px}.topright{font-size:10px;gap:5px}main{height:calc(100% - 54px);padding:5px;gap:5px;grid-template-columns:1fr;grid-template-rows:62% 38%}.desk-stage{grid-template-rows:90px minmax(0,1fr);gap:6px;padding:6px 5px 24px}.desk-stage:after{font-size:7px;left:10px;bottom:8px}.newspaper{grid-template-columns:112px minmax(0,1fr);gap:6px;padding:5px 6px}.paper-name{font-size:14px}.paper-meta{font-size:7px}.paper-head{padding-right:6px}.paper-stories{grid-template-columns:repeat(3,minmax(125px,1fr));overflow-x:auto}.story b{font-size:10px}.story span{font-size:8px}.desk-controls{right:10px;top:105px}.desk-controls button{padding:3px 6px}.map-tools{left:8px;bottom:28px;padding:4px 6px;font-size:9px}#loading{top:105px;left:10px;max-width:240px;font-size:10px}aside{border-left:0;border-top:1px solid var(--line)}.section:first-child{padding:7px 9px}.section:nth-child(2){padding:8px}h1{font-size:17px}.stats{margin-top:6px}.stat{padding:5px}#country-list{padding:4px;max-height:24vh;min-height:55px}.country{padding:5px;font-size:11px}.footer{padding:6px 9px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">AFTER-ROMANS</div><div class="sub">LATE ANTIQUITY • ALTERNATE HISTORY SANDBOX</div></div><div class="topright"><span>СЦЕНАРИЙ: 450 ГОД</span><span class="date" id="game-date">1 ЯНВАРЯ 450</span><button class="clock-button" id="clock-toggle">Пауза</button><button class="clock-button" id="clock-speed">Ускорить ×10</button><button class="clock-button" id="clock-reset">Сброс даты</button></div></header>
+<main><div class="desk-stage">
+<section class="newspaper"><div class="paper-head"><div class="paper-name">ХРОНИКА<br>ПОЗДНЕЙ ИМПЕРИИ</div><div class="paper-meta" id="paper-date">СПЕЦИАЛЬНЫЙ ВЫПУСК · 450</div></div><div class="paper-stories"><article class="story"><b>Европа на пороге перемен</b><span>Старые границы больше не гарантируют старого порядка.</span><time>1 ЯНВАРЯ 450</time></article><article class="story"><b>Средиземное море</b><span>Торговые пути связывают берега трёх континентов.</span><time>ОБЗОР РЕГИОНА</time></article><article class="story"><b>Новая политическая карта</b><span>Все территории пока объединены в одно государство.</span><time>ИСХОДНОЕ ПОЛОЖЕНИЕ</time></article></div></section>
+<div id="map"></div>
+<div class="desk-controls"><span style="font:9px Arial;color:#ddc89e;padding:0 4px">РАКУРС</span><button id="zoom-out">−</button><button id="zoom-in">+</button><button id="reset-view">↻</button></div>
+<div class="map-tools"><label><input id="political-toggle" type="checkbox" checked> Политическая карта</label><label><input id="cities-toggle" type="checkbox" checked> Города</label><label><input id="labels-toggle" type="checkbox"> Названия</label></div>
+<div id="loading">Загрузка карты…</div>
+</div>
+<aside>
+<div class="section"><div class="eyebrow">Выбранная территория</div><h1 id="selected-name">Единое государство</h1><div class="muted" id="selected-owner">Выберите регион на карте</div><div class="stats"><div class="stat"><b id="region-count">695</b><small>Регионов</small></div><div class="stat"><b id="country-count">1</b><small>Государств</small></div><div class="stat"><b>450</b><small>Год сценария</small></div><div class="stat"><b id="city-count">811</b><small>Городов</small></div></div></div>
+<div class="section"><div class="eyebrow">Политическая карта</div><h2 style="margin-top:5px">Государства и территории</h2><input class="search" id="search" placeholder="Поиск государства или региона…"><div class="muted" style="font:11px Arial;line-height:1.45">Пока вся карта принадлежит единому белому государству. Новые страны появятся здесь после выделения их территорий.</div></div>
+<div id="country-list"><div class="country active" data-search="единое государство rom"><span>Единое государство</span><small>695 регионов</small></div></div>
+<div class="section"><div class="eyebrow">Сведения о территории</div><h2 style="margin-top:5px" id="detail-title">Единое государство</h2><div class="muted" id="detail-text" style="font:11px/1.5 Arial">Политическое устройство ещё не разделено. Выделение государств производится по распоряжению игрока.</div></div>
+<div class="footer">AFTER-ROMANS · 450 AD<br>География LOT4 Europe & Mediterranean. Политические границы формируются в ходе игры.</div>
+</aside></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map',{zoomControl:true,preferCanvas:true,worldCopyJump:false}).setView([43,18],4);
+const regionLayer=L.featureGroup().addTo(map),cityLayer=L.featureGroup().addTo(map);
+let regions=[],cities=[],selectedLayer=null,showPolitical=true,showLabels=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function styleRegion(f){return{color:'#77715f',weight:.65,opacity:.95,fillColor:'#ffffff',fillOpacity:showPolitical?.86:.04}}
+function selectRegion(f,l){if(selectedLayer)selectedLayer.setStyle(styleRegion(selectedLayer.feature));selectedLayer=l;l.setStyle({color:'#fff0c4',weight:2.5,fillOpacity:.98});const p=f.properties||{};$('selected-name').textContent=p.name||'Регион';$('selected-owner').textContent='Единое государство · ROM';$('detail-title').textContent=p.name||'Регион';$('detail-text').textContent='Регион входит в состав Единого государства. Его политическая принадлежность может быть изменена при создании новых государств.'}
+function addRegion(f){const layer=L.geoJSON(f,{style:styleRegion,onEachFeature:(feature,l)=>{l.feature=feature;l.on('click',()=>selectRegion(feature,l));if(showLabels)l.bindTooltip(esc(feature.properties?.name||'Регион'),{sticky:true})}});layer.eachLayer(x=>{x.feature=f});layer.addTo(regionLayer);if(!selectedLayer)selectedLayer=layer;return layer}
+function addCity(f){const c=f.geometry?.coordinates;if(!c)return;const p=f.properties||{},m=L.circleMarker([c[1],c[0]],{radius:3,color:'#332719',weight:1,fillColor:'#f2c65d',fillOpacity:.95});m.bindTooltip(esc(p.label||p.name||'Город'));cityLayer.addLayer(m)}
+function renderList(){const el=$('country-list');el.innerHTML='<div class="country active" data-search="единое государство rom"><span>Единое государство</span><small>'+regions.length+' регионов</small></div>';$('region-count').textContent=regions.length;$('country-count').textContent='1';$('city-count').textContent=cities.length}
+async function loadMap(){try{const [r,c]=await Promise.all([fetch('./data/region_simple.json'),fetch('./data/city.json')]);if(!r.ok||!c.ok)throw Error('Географические JSON-файлы пока не опубликованы в папке data/.');const rd=await r.json(),cd=await c.json();regions=rd.features||[];cities=cd.features||[];regions.forEach(addRegion);cities.forEach(addCity);renderList();if(regionLayer.getBounds().isValid())map.fitBounds(regionLayer.getBounds(),{padding:[8,8]});$('loading').style.display='none';}catch(e){$('loading').innerHTML='<b>Географический слой ещё не опубликован</b><br>'+esc(e.message)+'<br><small>Интерфейс готов. После добавления данных LOT4 карта загрузится автоматически.</small>'}}
+loadMap();
+$('political-toggle').addEventListener('change',e=>{showPolitical=e.target.checked;regionLayer.eachLayer(l=>l.setStyle(styleRegion(l.feature)))});
+$('cities-toggle').addEventListener('change',e=>{if(e.target.checked)map.addLayer(cityLayer);else map.removeLayer(cityLayer)});
+$('labels-toggle').addEventListener('change',e=>{showLabels=e.target.checked;regionLayer.eachLayer(l=>{if(showLabels)l.bindTooltip(esc(l.feature.properties?.name||'Регион'),{sticky:true});else l.unbindTooltip()})});
+$('zoom-in').onclick=()=>map.zoomIn();$('zoom-out').onclick=()=>map.zoomOut();$('reset-view').onclick=()=>{if(regionLayer.getBounds().isValid())map.fitBounds(regionLayer.getBounds());else map.setView([43,18],4)};
+$('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.country').forEach(x=>x.style.display=x.dataset.search.includes(q)?'flex':'none')});
+let gameDate=new Date(Date.UTC(450,0,1)),running=true,speed=1,last=Date.now();
+function renderDate(){$('game-date').textContent=gameDate.toLocaleDateString('ru-RU',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).toUpperCase();$('paper-date').textContent='СПЕЦИАЛЬНЫЙ ВЫПУСК · '+gameDate.getUTCFullYear()}
+$('clock-toggle').onclick=()=>{running=!running;$('clock-toggle').textContent=running?'Пауза':'Продолжить'};
+$('clock-speed').onclick=()=>{speed=speed===1?10:1;$('clock-speed').textContent=speed===1?'Ускорить ×10':'Скорость ×1'};
+$('clock-reset').onclick=()=>{gameDate=new Date(Date.UTC(450,0,1));renderDate()};
+setInterval(()=>{if(!running)return;const now=Date.now();if(now-last>=1000){gameDate.setUTCDate(gameDate.getUTCDate()+speed);last=now;renderDate()}},250);renderDate();
+</script></body></html>
