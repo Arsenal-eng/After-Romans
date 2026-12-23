@@ -1,16 +1,62 @@
 {
   "project": "After-Romans",
-  "scenarioDate": "0450-01-01",
+  "scenarioDate": "0450-01-08",
   "mapSource": "LOT4 Europe and Mediterranean",
-  "placeholderState": {
+  "defaultState": {
     "id": "ROM",
-    "name": "Unified State",
+    "name": "Остатки Римской империи",
     "color": "#FFFFFF"
   },
+  "countries": [
+    {
+      "id": "ROM",
+      "name": "Остатки Римской империи",
+      "color": "#FFFFFF",
+      "regionIds": []
+    },
+    {
+      "id": "PANN",
+      "name": "Паннонское королевство",
+      "shortName": "Паннония",
+      "color": "#C49A42",
+      "capital": "Будапешт",
+      "regionIds": [
+        5025,
+        5199,
+        5217,
+        5261,
+        5262,
+        5263,
+        5267,
+        8220,
+        8224,
+        8719,
+        8720,
+        8722,
+        8723,
+        10106,
+        10111,
+        10120
+      ]
+    }
+  ],
   "rules": {
     "allRegionsAssignedToPlaceholder": true,
     "preserveRegionGeometry": true,
     "preserveCities": true,
-    "replaceExistingCountries": true
-  }
+    "replaceExistingCountries": true,
+    "applyCountryRegionIdsOnLoad": true
+  },
+  "history": [
+    {
+      "date": "0450-01-08",
+      "title": "Распад Римской империи",
+      "description": "После недели кризиса имперская власть распалась. Провинции переходят под контроль новых правителей."
+    },
+    {
+      "date": "0450-01-08",
+      "title": "Провозглашено Паннонское королевство",
+      "description": "Королевство объединяет земли Венгерской равнины, Словакии, Моравии и прилегающих областей. Столица — Будапешт."
+    }
+  ]
 }
