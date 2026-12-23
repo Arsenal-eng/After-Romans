@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AFTER-ROMANS — 450 AD</title>
+<title>AFTER-ROMANS — IMPERIUM · 450 AD</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#17130f;--panel:#20262a;--panel2:#293237;--line:#4c514d;--text:#e8e0d0;--muted:#a9a394;--gold:#c7a86a;--paper:#d7c9a8}
@@ -31,23 +31,68 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .footer{padding:9px 13px;color:var(--muted);font:10px/1.45 Arial;border-top:1px solid var(--line)}
 .leaflet-container{font-family:Georgia,serif}.leaflet-overlay-pane path{filter:drop-shadow(0 1px 1px #463d2b55)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#17232d;color:var(--text)}.leaflet-tooltip{background:#17232d;color:#eee;border:1px solid #536575;box-shadow:none}.leaflet-tooltip:before{display:none}.leaflet-control-attribution{display:none!important}
 @media(max-width:760px){header{height:54px;padding:0 10px}.brand{font-size:15px}.topright{font-size:10px;gap:5px}main{height:calc(100% - 54px);padding:5px;gap:5px;grid-template-columns:1fr;grid-template-rows:62% 38%}.desk-stage{grid-template-rows:90px minmax(0,1fr);gap:6px;padding:6px 5px 24px}.desk-stage:after{font-size:7px;left:10px;bottom:8px}.newspaper{grid-template-columns:112px minmax(0,1fr);gap:6px;padding:5px 6px}.paper-name{font-size:14px}.paper-meta{font-size:7px}.paper-head{padding-right:6px}.paper-stories{grid-template-columns:repeat(3,minmax(125px,1fr));overflow-x:auto}.story b{font-size:10px}.story span{font-size:8px}.desk-controls{right:10px;top:105px}.desk-controls button{padding:3px 6px}.map-tools{left:8px;bottom:28px;padding:4px 6px;font-size:9px}#loading{top:105px;left:10px;max-width:240px;font-size:10px}aside{border-left:0;border-top:1px solid var(--line)}.section:first-child{padding:7px 9px}.section:nth-child(2){padding:8px}h1{font-size:17px}.stats{margin-top:6px}.stat{padding:5px}#country-list{padding:4px;max-height:24vh;min-height:55px}.country{padding:5px;font-size:11px}.footer{padding:6px 9px}}
+
+/* Fifth-century imperial visual language: porphyry, ivory, bronze and mosaic. */
+:root{--bg:#211624;--panel:#30213a;--panel2:#44304b;--line:#80634c;--text:#f0e5ca;--muted:#c0ae91;--gold:#d8b56b;--paper:#e2d3ae}
+body{background:#211624;color:var(--text);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(100deg,#24162e,#38203f 55%,#211624);border-bottom:3px double #b38b4e;box-shadow:0 3px 12px #100914aa}
+.brand{color:#e2c47b;text-shadow:0 1px 0 #65442b;letter-spacing:3px}
+.sub{color:#c6b38d;letter-spacing:2.4px}
+.clock-button,.action-button{background:#49314e;border:1px solid #b08a50;color:#f0e5ca;border-radius:2px}
+.clock-button:hover,.action-button:hover{background:#60415d;border-color:#f0cf83;color:#ffe7a7}
+main{background:radial-gradient(ellipse at 42% 42%,#9a7040 0%,#67472d 56%,#302033 100%)}
+.desk-stage{background:linear-gradient(135deg,#7a5735,#4a3027 48%,#88623b);border:3px double #c49a58;box-shadow:inset 0 0 0 3px #4c2c21,inset 0 1px 0 #f1d08b66,0 8px 24px #100914aa}
+.desk-stage:before{opacity:.42;background:radial-gradient(circle at 12px 12px,#e6ca8b55 1px,transparent 2px),radial-gradient(circle at 24px 24px,#26142b66 1px,transparent 2px),repeating-linear-gradient(90deg,transparent 0 36px,#e6c27a18 37px,#28172b22 39px,transparent 41px 72px)}
+.desk-stage:after{content:"ROMA • CONSTANTINOPOLIS • MARE NOSTRUM • ANNO DOMINI 450";color:#f0d9a6;font:10px Georgia;letter-spacing:2px;text-shadow:0 1px 2px #24152a}
+.newspaper{background:linear-gradient(135deg,#f0e4c4,#d8c49a 65%,#c9b184);color:#35241e;border:3px double #8e6538;box-shadow:0 4px 12px #160d0a99,inset 0 0 0 3px #f7edcf}
+.paper-head{border-right:2px solid #a68a5c}
+.paper-name{font:bold 20px/1.05 Georgia;text-align:center;letter-spacing:2px;border-top:4px double #60452c;border-bottom:4px double #60452c;padding:8px 0;color:#4b263f}
+.paper-meta{color:#765637}
+.story{border-right:1px solid #b59b6d}
+.story b{color:#4b263f}
+.story span{color:#55442e}
+.story time{color:#866b43}
+#map{background-color:#d6c9a5;background-image:radial-gradient(#9b8a6555 .6px,transparent .9px),linear-gradient(135deg,#e8ddb9,#c8bc9c);border:10px ridge #b58a4c;outline:2px solid #4d3025;box-shadow:0 7px 18px #120b0eaa,inset 0 0 0 2px #f0dfb8,inset 0 0 28px #80623c77}
+.map-tools{background:#2c1d35ee;border:1px solid #b38b4e;color:#f0e5ca;box-shadow:0 2px 8px #170e1a88}
+.map-tools input{accent-color:#d8b56b}
+.desk-controls{background:#2b1c31ee;border:1px solid #c09a5a}
+.desk-controls button{background:#50324b;border:1px solid #c09a5a;color:#f3dfb2}
+#loading{background:#2c1d35f2;border:1px solid #bd9857;color:#f0d18a}
+aside{background:linear-gradient(180deg,#392542,#291c32);border-left:3px double #a17b4c}
+.section{border-bottom:1px solid #74543f}
+.eyebrow{color:#e0bf76;letter-spacing:2px}
+h1,h2{color:#f1dfb8}
+.stats{gap:7px}
+.stat{background:linear-gradient(145deg,#4a3150,#34233d);border:1px solid #7d604b;box-shadow:inset 0 1px 0 #e7c77a22}
+.stat b{color:#e2c47b}
+.stat small{color:#c6b38d}
+.search{background:#211727;color:#f0e5ca;border:1px solid #856345}
+.search::placeholder{color:#a99478}
+.country{border-bottom-color:#59405b}
+.country:hover,.country.active{background:#50364f;border-color:#b08a50}
+.country small{color:#c4ae8e}
+.footer{color:#bda989;border-top:1px solid #74543f}
+.leaflet-tooltip{background:#2d1d35;color:#f2e7cb;border:1px solid #b58b4f}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#2d1d35;color:#f2e7cb;border:1px solid #b58b4f}
+.leaflet-control-zoom a{background:#2d1d35!important;color:#f2e7cb!important;border-color:#987348!important}
+@media(max-width:760px){.brand{font-size:15px}.paper-name{font-size:14px}.desk-stage{border-width:2px}#map{border-width:7px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">AFTER-ROMANS</div><div class="sub">LATE ANTIQUITY • ALTERNATE HISTORY SANDBOX</div></div><div class="topright"><span>СЦЕНАРИЙ: 450 ГОД</span><span class="date" id="game-date">1 ЯНВАРЯ 450</span><button class="clock-button" id="clock-toggle">Пауза</button><button class="clock-button" id="clock-speed">Ускорить ×10</button><button class="clock-button" id="clock-reset">Сброс даты</button></div></header>
+<header><div><div class="brand">AFTER-ROMANS</div><div class="sub">IMPERIUM ROMANUM • SAECULUM V</div></div><div class="topright"><span>СЦЕНАРИЙ: 450 ГОД</span><span class="date" id="game-date">1 ЯНВАРЯ 450</span><button class="clock-button" id="clock-toggle">Пауза</button><button class="clock-button" id="clock-speed">Ускорить ×10</button><button class="clock-button" id="clock-reset">Сброс даты</button></div></header>
 <main><div class="desk-stage">
-<section class="newspaper"><div class="paper-head"><div class="paper-name">ХРОНИКА<br>ПОЗДНЕЙ ИМПЕРИИ</div><div class="paper-meta" id="paper-date">СПЕЦИАЛЬНЫЙ ВЫПУСК · 450</div></div><div class="paper-stories"><article class="story"><b>Европа на пороге перемен</b><span>Старые границы больше не гарантируют старого порядка.</span><time>1 ЯНВАРЯ 450</time></article><article class="story"><b>Средиземное море</b><span>Торговые пути связывают берега трёх континентов.</span><time>ОБЗОР РЕГИОНА</time></article><article class="story"><b>Новая политическая карта</b><span>Все территории пока объединены в одно государство.</span><time>ИСХОДНОЕ ПОЛОЖЕНИЕ</time></article></div></section>
+<section class="newspaper"><div class="paper-head"><div class="paper-name">ACTA<br>IMPERIALIA</div><div class="paper-meta" id="paper-date">ИМПЕРСКИЕ ИЗВЕСТИЯ · 450</div></div><div class="paper-stories"><article class="story"><b>На рубежах державы</b><span>Провинции, города и народы связаны дорогами и морскими путями.</span><time>1 ЯНВАРЯ 450</time></article><article class="story"><b>Mare Nostrum</b><span>Средиземное море остаётся главной артерией торговли и власти.</span><time>СВЕДЕНИЯ</time></article><article class="story"><b>Единая держава</b><span>Вся известная на карте территория подчинена одной державе.</span><time>УКАЗ ИМПЕРАТОРА</time></article></div></section>
 <div id="map"></div>
 <div class="desk-controls"><span style="font:9px Arial;color:#ddc89e;padding:0 4px">РАКУРС</span><button id="zoom-out">−</button><button id="zoom-in">+</button><button id="reset-view">↻</button></div>
-<div class="map-tools"><label><input id="political-toggle" type="checkbox" checked> Политическая карта</label><label><input id="cities-toggle" type="checkbox" checked> Города</label><label><input id="labels-toggle" type="checkbox"> Названия</label></div>
+<div class="map-tools"><label><input id="political-toggle" type="checkbox" checked> Провинциальный реестр</label><label><input id="cities-toggle" type="checkbox" checked> Города</label><label><input id="labels-toggle" type="checkbox"> Названия</label></div>
 <div id="loading">Загрузка карты…</div>
 </div>
 <aside>
-<div class="section"><div class="eyebrow">Выбранная территория</div><h1 id="selected-name">Единое государство</h1><div class="muted" id="selected-owner">Выберите регион на карте</div><div class="stats"><div class="stat"><b id="region-count">695</b><small>Регионов</small></div><div class="stat"><b id="country-count">1</b><small>Государств</small></div><div class="stat"><b>450</b><small>Год сценария</small></div><div class="stat"><b id="city-count">811</b><small>Городов</small></div></div></div>
-<div class="section"><div class="eyebrow">Политическая карта</div><h2 style="margin-top:5px">Государства и территории</h2><input class="search" id="search" placeholder="Поиск государства или региона…"><div class="muted" style="font:11px Arial;line-height:1.45">Пока вся карта принадлежит единому белому государству. Новые страны появятся здесь после выделения их территорий.</div></div>
+<div class="section"><div class="eyebrow">Провинция / область</div><h1 id="selected-name">Единая держава</h1><div class="muted" id="selected-owner">Выберите регион на карте</div><div class="stats"><div class="stat"><b id="region-count">695</b><small>Регионов</small></div><div class="stat"><b id="country-count">1</b><small>Государств</small></div><div class="stat"><b>450</b><small>Год сценария</small></div><div class="stat"><b id="city-count">811</b><small>Городов</small></div></div></div>
+<div class="section"><div class="eyebrow">Политическая карта</div><h2 style="margin-top:5px">Земли державы</h2><input class="search" id="search" placeholder="Поиск государства или региона…"><div class="muted" style="font:11px Arial;line-height:1.45">Пока все земли числятся за единой державой. Новые владения будут учреждаться по твоим распоряжениям.</div></div>
 <div id="country-list"><div class="country active" data-search="единое государство rom"><span>Единое государство</span><small>695 регионов</small></div></div>
-<div class="section"><div class="eyebrow">Сведения о территории</div><h2 style="margin-top:5px" id="detail-title">Единое государство</h2><div class="muted" id="detail-text" style="font:11px/1.5 Arial">Политическое устройство ещё не разделено. Выделение государств производится по распоряжению игрока.</div></div>
-<div class="footer">AFTER-ROMANS · 450 AD<br>География LOT4 Europe & Mediterranean. Политические границы формируются в ходе игры.</div>
+<div class="section"><div class="eyebrow">Из имперского архива</div><h2 style="margin-top:5px" id="detail-title">Единое государство</h2><div class="muted" id="detail-text" style="font:11px/1.5 Arial">Единая держава. Разделение провинций и учреждение новых царств производится по воле правителя.</div></div>
+<div class="footer">AFTER-ROMANS · ANNO DOMINI 450<br>Карта поздней античности. Новые границы появятся по ходу правления.</div>
 </aside></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -57,7 +102,7 @@ let regions=[],cities=[],selectedLayer=null,showPolitical=true,showLabels=false;
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function styleRegion(f){return{color:'#77715f',weight:.65,opacity:.95,fillColor:'#ffffff',fillOpacity:showPolitical?.86:.04}}
-function selectRegion(f,l){if(selectedLayer)selectedLayer.setStyle(styleRegion(selectedLayer.feature));selectedLayer=l;l.setStyle({color:'#fff0c4',weight:2.5,fillOpacity:.98});const p=f.properties||{};$('selected-name').textContent=p.name||'Регион';$('selected-owner').textContent='Единое государство · ROM';$('detail-title').textContent=p.name||'Регион';$('detail-text').textContent='Регион входит в состав Единого государства. Его политическая принадлежность может быть изменена при создании новых государств.'}
+function selectRegion(f,l){if(selectedLayer)selectedLayer.setStyle(styleRegion(selectedLayer.feature));selectedLayer=l;l.setStyle({color:'#fff0c4',weight:2.5,fillOpacity:.98});const p=f.properties||{};$('selected-name').textContent=p.name||'Регион';$('selected-owner').textContent='Единая держава · ROM';$('detail-title').textContent=p.name||'Регион';$('detail-text').textContent='Регион входит в состав Единого государства. Его политическая принадлежность может быть изменена при создании новых государств.'}
 function addRegion(f){const layer=L.geoJSON(f,{style:styleRegion,onEachFeature:(feature,l)=>{l.feature=feature;l.on('click',()=>selectRegion(feature,l));if(showLabels)l.bindTooltip(esc(feature.properties?.name||'Регион'),{sticky:true})}});layer.eachLayer(x=>{x.feature=f});layer.addTo(regionLayer);if(!selectedLayer)selectedLayer=layer;return layer}
 function addCity(f){const c=f.geometry?.coordinates;if(!c)return;const p=f.properties||{},m=L.circleMarker([c[1],c[0]],{radius:3,color:'#332719',weight:1,fillColor:'#f2c65d',fillOpacity:.95});m.bindTooltip(esc(p.label||p.name||'Город'));cityLayer.addLayer(m)}
 function renderList(){const el=$('country-list');el.innerHTML='<div class="country active" data-search="единое государство rom"><span>Единое государство</span><small>'+regions.length+' регионов</small></div>';$('region-count').textContent=regions.length;$('country-count').textContent='1';$('city-count').textContent=cities.length}
