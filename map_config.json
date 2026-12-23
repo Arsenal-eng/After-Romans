@@ -3,14 +3,14 @@
   "scenarioDate": "0450-01-08",
   "mapSource": "LOT4 Europe and Mediterranean",
   "defaultState": {
-    "id": "ROM",
-    "name": "Остатки Римской империи",
+    "id": "UNCLAIMED",
+    "name": "Неразмеченные земли",
     "color": "#FFFFFF"
   },
   "countries": [
     {
-      "id": "ROM",
-      "name": "Остатки Римской империи",
+      "id": "UNCLAIMED",
+      "name": "Неразмеченные земли",
       "color": "#FFFFFF",
       "regionIds": []
     },
