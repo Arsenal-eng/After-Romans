@@ -1,0 +1,16 @@
+{
+  "project": "After-Romans",
+  "scenarioDate": "0450-01-01",
+  "mapSource": "LOT4 Europe and Mediterranean",
+  "placeholderState": {
+    "id": "ROM",
+    "name": "Unified State",
+    "color": "#FFFFFF"
+  },
+  "rules": {
+    "allRegionsAssignedToPlaceholder": true,
+    "preserveRegionGeometry": true,
+    "preserveCities": true,
+    "replaceExistingCountries": true
+  }
+}
